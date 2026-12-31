@@ -68,7 +68,7 @@ export interface MediaKeepsakeItem {
 export interface SealConfig {
   paper: "sage" | "blush" | "cream" | "ice" | "kraft" | "navy";
   tape: "rosewood" | "petal" | "kraft" | "slate" | "charcoal" | "champagne" | "gingham";
-  wax: "2027" | "NYE ★" | "LOVE ♥" | "BESTIE" | "MOM";
+  wax: "LOVE ♥" | "FOR YOU" | "BESTIE" | "MOM" | "✦" | "NYE ★" | "2027";
 }
 
 export interface BoxPayload {
@@ -93,7 +93,7 @@ export function emptyDraft(): BoxDraft {
     toName: "",
     fromName: "",
     occasion: "nye",
-    seal: { paper: "cream", tape: "petal", wax: "2027" },
+    seal: { paper: "cream", tape: "petal", wax: "LOVE ♥" },
     letter: null,
     stickers: [],
     stitch: null,
@@ -198,7 +198,7 @@ export const createBoxSchema = z
     occasion: z.enum(["nye", "mom", "bestie", "classic"]),
     paperStyle: z.enum(["sage", "blush", "cream", "ice", "kraft", "navy"]),
     tapeStyle: z.enum(["rosewood", "petal", "kraft", "slate", "charcoal", "champagne", "gingham"]),
-    waxSeal: z.enum(["2027", "NYE ★", "LOVE ♥", "BESTIE", "MOM"]),
+    waxSeal: z.enum(["LOVE ♥", "FOR YOU", "BESTIE", "MOM", "✦", "NYE ★", "2027"]),
     lockMode: z.enum(["none", "passkey", "name_match"]),
     passkey: z.string().max(64).optional(),
     passkeyHint: z.string().max(120).default(""),

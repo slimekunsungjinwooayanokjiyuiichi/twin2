@@ -23,37 +23,22 @@ function localZone(): string {
   }
 }
 
-function upcomingNewYear(): number {
-  const now = new Date();
-  return now.getFullYear() + 1;
-}
-
-function midnightInZone(zone: string, year = upcomingNewYear()): string {
+function midnightInZone(zone: string): string {
   const fmt = new Intl.DateTimeFormat("en-US", {
     timeZone: zone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   });
-  const base = Date.UTC(year, 0, 1, 0, 0, 0);
-  // Step in 15-minute increments so half-hour & 45-min zones (e.g. Asia/Kolkata +05:30) resolve accurately
-  for (let offsetMin = -14 * 60; offsetMin <= 14 * 60; offsetMin += 15) {
-    const candidate = base + offsetMin * 60 * 1000;
+  const start = Math.floor(Date.now() / 3600000) * 3600000 + 3600000;
+  for (let h = 0; h < 36; h++) {
+    const candidate = start + h * 3600 * 1000;
     const parts = Object.fromEntries(fmt.formatToParts(new Date(candidate)).map((p) => [p.type, p.value]));
-    if (
-      parts.year === String(year) &&
-      parts.month === "01" &&
-      parts.day === "01" &&
-      (parts.hour === "00" || parts.hour === "24") &&
-      parts.minute === "00"
-    ) {
+    if ((parts.hour === "00" || parts.hour === "24") && parts.minute === "00") {
       return new Date(candidate).toISOString();
     }
   }
-  return new Date(base).toISOString();
+  return new Date(Date.now() + 24 * 3600 * 1000).toISOString();
 }
 
 export default function SealPage() {
@@ -297,7 +282,7 @@ export default function SealPage() {
             </div>
             {lifecycle === "midnight" && (
               <div className="mt-3 flex items-center gap-3 flex-wrap">
-                <span className="slip text-faint">midnight, jan 1 {upcomingNewYear()} in</span>
+                <span className="slip text-faint">next midnight in</span>
                 <select value={zone} onChange={(e) => setZone(e.target.value)}
                   className="bg-transparent slip border border-ink/20 rounded-full px-3 py-1.5">
                   {zones.map((z) => <option key={z} value={z}>{z}</option>)}

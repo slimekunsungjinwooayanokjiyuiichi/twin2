@@ -47,7 +47,7 @@ export default function KeychainCharm({
           <span className="glitter g3">✦</span>
           <div className="plate">
             {item.engraving.mode === "text" ? (
-              <span className="foil engrave-text">{item.engraving.text || "2027"}</span>
+              <span className="foil engrave-text">{item.engraving.text || "LOVE"}</span>
             ) : (
               <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid meet" className="w-full h-full p-2">
                 {(item.engraving.paths ?? []).map((d, i) => (

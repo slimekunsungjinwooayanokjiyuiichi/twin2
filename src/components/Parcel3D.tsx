@@ -11,7 +11,7 @@ export type TapeStyle =
   | "charcoal"
   | "champagne"
   | "gingham";
-export type WaxSeal = "2027" | "NYE ★" | "LOVE ♥" | "BESTIE" | "MOM";
+export type WaxSeal = "LOVE ♥" | "FOR YOU" | "BESTIE" | "MOM" | "✦" | "NYE ★" | "2027";
 
 export const PAPER_STOCKS: Record<
   PaperStyle,
@@ -35,7 +35,7 @@ export const TAPE_STYLES: Record<TapeStyle, { label: string; color: string }> = 
   gingham: { label: "Gingham", color: "rgba(190, 120, 110, 0.7)" },
 };
 
-export const WAX_SEALS: WaxSeal[] = ["2027", "NYE ★", "LOVE ♥", "BESTIE", "MOM"];
+export const WAX_SEALS: WaxSeal[] = ["LOVE ♥", "FOR YOU", "BESTIE", "MOM", "✦"];
 
 interface Parcel3DProps {
   toName: string;
@@ -58,11 +58,10 @@ export default function Parcel3D({
   fromName,
   paper = "cream",
   tape = "petal",
-  wax = "2027",
+  wax = "LOVE ♥",
   opened = false,
   interactive = false,
   onTap,
-  postmark = true,
 }: Parcel3DProps) {
   const stock = PAPER_STOCKS[paper];
   const tapeColor = TAPE_STYLES[tape].color;
@@ -108,15 +107,6 @@ export default function Parcel3D({
             <span className="parcel-from" style={{ color: fromColor }}>
               {fromName ? `FROM ${fromName.toUpperCase()}` : "FROM ME"}
             </span>
-            {postmark && (
-              <span
-                className="parcel-postmark"
-                style={stock.dark ? { color: "rgba(243,234,217,0.55)", borderColor: "rgba(243,234,217,0.4)" } : undefined}
-              >
-                DEC 31 · 2026
-                <br />→ 2027
-              </span>
-            )}
             <span className="parcel-wax">
               <span>{wax}</span>
             </span>
@@ -171,6 +161,25 @@ export default function Parcel3D({
               className="parcel-tape tape-top-half tape-top-right"
               style={{ ...tapeVar, ...tapeOverlay }}
             />
+            <span
+              className="parcel-tape ribbon-cross-half ribbon-cross-left"
+              style={{ ...tapeVar, ...tapeOverlay }}
+            />
+            <span
+              className="parcel-tape ribbon-cross-half ribbon-cross-right"
+              style={{ ...tapeVar, ...tapeOverlay }}
+            />
+            <div className="parcel-bow-tails" style={tapeVar} aria-hidden="true">
+              <span className="bow-tail bow-tail-left" />
+              <span className="bow-tail bow-tail-right" />
+            </div>
+            <div className="parcel-bow" style={tapeVar} aria-hidden="true">
+              <span className="bow-loop bow-loop-back bow-loop-back-left" />
+              <span className="bow-loop bow-loop-back bow-loop-back-right" />
+              <span className="bow-loop bow-loop-left" />
+              <span className="bow-loop bow-loop-right" />
+              <span className="bow-knot" />
+            </div>
           </div>
 
           <div
@@ -194,11 +203,15 @@ export default function Parcel3D({
           <div
             className="parcel-face parcel-right"
             style={{ background: faceBackground(stock.base, sideShade) }}
-          />
+          >
+            <span className="parcel-tape parcel-ribbon-side" style={{ ...tapeVar, ...tapeOverlay }} />
+          </div>
           <div
             className="parcel-face parcel-left"
             style={{ background: faceBackground(stock.base, sideShade) }}
-          />
+          >
+            <span className="parcel-tape parcel-ribbon-side" style={{ ...tapeVar, ...tapeOverlay }} />
+          </div>
         </div>
       </div>
     </div>

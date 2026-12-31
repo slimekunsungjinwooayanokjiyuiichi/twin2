@@ -18,7 +18,7 @@ import { stickerImageSrc } from "@/lib/stickerRender";
 type StudioId = "letter" | "stickers" | "stitch" | "tune" | "keychain" | "media";
 
 const OCCASIONS: { id: OccasionMode; label: string; seal: SealConfig }[] = [
-  { id: "nye", label: "NYE Eve", seal: { paper: "cream", tape: "petal", wax: "2027" } },
+  { id: "nye", label: "Warm Eve", seal: { paper: "cream", tape: "petal", wax: "LOVE ♥" } },
   { id: "mom", label: "For Mom", seal: { paper: "blush", tape: "rosewood", wax: "MOM" } },
   { id: "bestie", label: "For Bestie", seal: { paper: "sage", tape: "champagne", wax: "BESTIE" } },
   { id: "classic", label: "Classic", seal: { paper: "kraft", tape: "kraft", wax: "LOVE ♥" } },

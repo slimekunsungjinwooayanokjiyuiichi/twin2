@@ -291,7 +291,7 @@ export default function Unboxing({ slug }: { slug: string }) {
             fromName={meta?.fromName}
             paper={(meta?.paperStyle ?? "cream") as PaperStyle}
             tape={(meta?.tapeStyle ?? "petal") as TapeStyle}
-            wax={(meta?.waxSeal ?? "2027") as WaxSeal}
+            wax={(meta?.waxSeal ?? "LOVE ♥") as WaxSeal}
             interactive={phase === "unlocked"}
             onTap={() => phase === "unlocked" && setPhase("opened")}
           />
@@ -336,7 +336,7 @@ export default function Unboxing({ slug }: { slug: string }) {
             toName={meta?.toName ?? "you"}
             paper={(meta?.paperStyle ?? "cream") as PaperStyle}
             tape={(meta?.tapeStyle ?? "petal") as TapeStyle}
-            wax={(meta?.waxSeal ?? "2027") as WaxSeal}
+            wax={(meta?.waxSeal ?? "LOVE ♥") as WaxSeal}
             opened
           />
           <p className="font-script text-4xl mt-2 mb-8 lift">everything inside, for {result?.toName}</p>

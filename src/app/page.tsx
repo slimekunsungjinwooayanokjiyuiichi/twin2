@@ -3,11 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Parcel3D from "@/components/Parcel3D";
-import { useMood } from "@/components/Mood";
 import { readDraftSummary } from "@/lib/draftStore";
 
 export default function LandingPage() {
-  const { mood } = useMood();
   const [draftCount, setDraftCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -27,21 +25,16 @@ export default function LandingPage() {
           <h1 className="mark">
             <span className="mark-little">a little</span>
             <span className="mark-love">love</span>
-            <span className="mark-for">
-              {mood === "candlelit" || mood === "midnight" ? "for 2027" : "for you"}
-            </span>
+            <span className="mark-for">for you</span>
           </h1>
         </div>
 
         <div className="hero-box fade">
-          <Parcel3D toName="you" paper="cream" tape="petal" wax="2027" />
+          <Parcel3D toName="you" paper="cream" tape="petal" wax="LOVE ♥" postmark={false} />
         </div>
 
         <div className="hero-copy lift flex flex-col items-center lg:items-start gap-5">
-          <p className="hero-sub">
-            Send a warm little box to someone you care about this New Year.
-            Packed slowly, sealed with care.
-          </p>
+          <p className="hero-sub">Send a warm little box.</p>
           <Link href="/make" className="hero-cta">
             ❀ make your gift box
           </Link>

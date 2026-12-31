@@ -70,7 +70,7 @@ export default function SentPage() {
         <div className="printing torn-bottom bg-[#fffdf6] px-7 pt-8 pb-10 font-slip text-[12px] leading-6 text-[#26201c]/85"
           style={{ boxShadow: "var(--shadow-lift)" }}>
           <p className="text-center tracking-[0.16em]">A LITTLE LOVE FOR YOU</p>
-          <p className="text-center text-[10px] text-faint tracking-[0.16em]">PARCEL RECEIPT · NYE 2026 → 2027</p>
+          <p className="text-center text-[10px] text-faint tracking-[0.16em]">PARCEL RECEIPT · PACKED BY HAND</p>
           <p className="my-3 border-t border-dashed border-[#26201c]/25" />
           <p>PARCEL NO. {rec?.receiptNo ?? "······"}</p>
           <p>SLUG&nbsp;&nbsp;&nbsp;&nbsp; {slug}</p>

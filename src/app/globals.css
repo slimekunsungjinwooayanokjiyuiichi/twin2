@@ -393,6 +393,119 @@ main,
 .parcel-top.is-open .tape-top-left  { --pull: -130px; animation: 0.65s cubic-bezier(0.32, 0.86, 0.24, 1) both tear-free; }
 .parcel-top.is-open .tape-top-right { --pull: 130px;  animation: 0.65s cubic-bezier(0.32, 0.86, 0.24, 1) both tear-free; }
 
+.ribbon-cross-half {
+  position: absolute;
+  top: calc(50% - 13px);
+  width: 210px;
+  height: 26px;
+  pointer-events: none;
+  transition: opacity 0.38s ease 0.2s, transform 0.6s ease;
+}
+.ribbon-cross-left  { left: 0; }
+.ribbon-cross-right { left: 210px; }
+.parcel-top.is-open .ribbon-cross-half { opacity: 0; }
+
+.parcel-ribbon-side {
+  position: absolute;
+  top: calc(50% - 13px);
+  left: 0;
+  width: 100%;
+  height: 26px;
+  pointer-events: none;
+}
+
+.parcel-bow-tails {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  height: 86px;
+  transform: translate(-50%, -44%) translateZ(2px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.55s ease;
+}
+.bow-tail {
+  position: absolute;
+  top: 38px;
+  width: 20px;
+  height: 50px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(13, 13, 13, 0.14)),
+    var(--tape-color, rgba(201, 143, 162, 0.92));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 3px 6px rgba(13, 13, 13, 0.16);
+}
+.bow-tail-left  { left: 32px; transform: rotate(24deg); transform-origin: top center; }
+.bow-tail-right { right: 32px; transform: rotate(-24deg); transform-origin: top center; }
+
+.parcel-bow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 144px;
+  height: 68px;
+  transform: translate(-50%, -56%) translateZ(16px) rotateX(-64deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.55s ease;
+}
+.bow-loop {
+  position: absolute;
+  top: 10px;
+  width: 64px;
+  height: 44px;
+  border-radius: 58% 42% 48% 52% / 52% 48% 52% 48%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.45), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(13, 13, 13, 0.2)),
+    var(--tape-color, rgba(201, 143, 162, 0.92));
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.35),
+    inset 0 -5px 8px rgba(13, 13, 13, 0.2),
+    0 5px 10px rgba(13, 13, 13, 0.22);
+  backface-visibility: visible;
+}
+.bow-loop-left {
+  left: 6px;
+  transform-origin: right center;
+  transform: rotate(-16deg) rotateY(14deg);
+}
+.bow-loop-right {
+  right: 6px;
+  transform-origin: left center;
+  transform: rotate(16deg) rotateY(-14deg);
+}
+.bow-loop-back {
+  top: 6px;
+  opacity: 0.88;
+  filter: brightness(0.92);
+}
+.bow-loop-back-left  { left: 10px; transform-origin: right center; transform: translateZ(-10px) rotate(-26deg) rotateX(18deg); }
+.bow-loop-back-right { right: 10px; transform-origin: left center; transform: translateZ(-10px) rotate(26deg) rotateX(18deg); }
+
+.bow-knot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 26px;
+  border-radius: 10px;
+  transform: translate(-50%, -50%) translateZ(6px);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5), transparent 55%),
+    var(--tape-color, rgba(201, 143, 162, 0.95));
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.4),
+    0 3px 6px rgba(13, 13, 13, 0.25);
+  backface-visibility: visible;
+}
+
+.parcel-top.is-open .parcel-bow,
+.parcel-top.is-open .parcel-bow-tails {
+  opacity: 0;
+  transform: translate(-50%, -70%) translateZ(34px) scale(0.9);
+}
+
 .parcel-name {
   position: absolute;
   bottom: 58px;

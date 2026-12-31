@@ -21,7 +21,7 @@ function letterHtml(payload: BoxPayload, toName: string, fromName: string): stri
   .slip { font-family:"Courier New",monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#8d8888; }
 </style></head>
 <body><div class="sheet">
-  <p class="slip">to ${esc(toName)}${fromName ? ` · from ${esc(fromName)}` : ""}${l.postmark ? " · dec 31 · 2026 → 2027" : ""}</p>
+  <p class="slip">to ${esc(toName)}${fromName ? ` · from ${esc(fromName)}` : ""}${l.postmark ? " · hand-sealed" : ""}</p>
   <div class="hand">${esc(l.text)}</div>
 </div></body></html>`;
 }
@@ -112,7 +112,7 @@ function keychainPng(payload: BoxPayload): Promise<Blob | null> {
   c.textAlign = "center";
   c.textBaseline = "middle";
   if (k.engraving.mode === "text") {
-    c.fillText(k.engraving.text ?? "2027", 256, 400);
+    c.fillText(k.engraving.text ?? "LOVE", 256, 400);
   } else {
     c.strokeStyle = "#c69f59";
     c.lineWidth = 5;
@@ -205,7 +205,7 @@ export async function buildKeepsakeZip(result: UnlockResult, slug: string): Prom
 
   zip.file(
     "read-me.txt",
-    `a little love for ${toName}${fromName ? `, from ${fromName}` : ""}.\npacked on new year's eve, kept here for you.\nopen letter.html and soundtrack-card.html in any browser.\n`
+    `a little love for ${toName}${fromName ? `, from ${fromName}` : ""}.\npacked slowly by hand, kept here for you.\nopen letter.html and soundtrack-card.html in any browser.\n`
   );
 
   return zip.generateAsync({ type: "blob" });

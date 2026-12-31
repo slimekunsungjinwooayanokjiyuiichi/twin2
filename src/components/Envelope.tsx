@@ -67,7 +67,7 @@ export default function Envelope({
               {letter.text}
             </p>
           )}
-          {letter.postmark && <span className="env-postmark slip">DEC 31 · 2026 → 2027</span>}
+          {letter.postmark && <span className="env-postmark slip">SEALED · WITH CARE</span>}
         </div>
         <div className="env-pocket" />
         <div className="env-flap" />

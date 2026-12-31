@@ -75,7 +75,7 @@ export default function MediaStudio({
     if (!blob) return;
     const id = newId();
     setBlob(id, blob);
-    setItems((prev) => [...prev, { id, kind: "photo", frame, caption: "", dateLabel: "Dec 2026" }]);
+    setItems((prev) => [...prev, { id, kind: "photo", frame, caption: "", dateLabel: "" }]);
   };
 
   const addVector = async (file: File) => {
@@ -229,7 +229,7 @@ export default function MediaStudio({
                 <input
                   value={m.dateLabel ?? ""}
                   onChange={(e) => update(m.id, { dateLabel: e.target.value.slice(0, 24) })}
-                  placeholder="Dec 2026"
+                  placeholder="moment or place…"
                   className="bg-transparent slip text-muted border-b border-ink/20 outline-none w-24 py-1"
                 />
                 <button type="button" className="quiet-pill" onClick={() => remove(m.id)}>remove</button>

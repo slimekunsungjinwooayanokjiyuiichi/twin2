@@ -6,7 +6,7 @@ import KeychainCharm from "@/components/KeychainCharm";
 import type { KeychainItem } from "@/lib/schemas";
 
 const TINTS = ["#e8b4b8", "#c69f59", "#9caf88", "#7fa8c9", "#9a86b8", "#a8443f"];
-const MONOGRAMS = ["2027", "MOM", "BESTIE", "LOVE", "NYE"];
+const MONOGRAMS = ["LOVE", "MOM", "BESTIE", "FOR YOU", "❀"];
 
 export default function KeychainStudio({
   initial,
@@ -19,7 +19,7 @@ export default function KeychainStudio({
 }) {
   const [tint, setTint] = useState(initial?.charmTint ?? "#e8b4b8");
   const [mode, setMode] = useState<"text" | "draw">(initial?.engraving.mode ?? "text");
-  const [text, setText] = useState(initial?.engraving.text ?? "2027");
+  const [text, setText] = useState(initial?.engraving.text ?? "LOVE");
   const [paths, setPaths] = useState<string[]>(initial?.engraving.paths ?? []);
   const drawingRef = useRef(false);
   const currentRef = useRef<string>("");
@@ -83,7 +83,7 @@ export default function KeychainStudio({
               value={text}
               onChange={(e) => setText(e.target.value.toUpperCase().slice(0, 12))}
               className="bg-transparent border-b border-ink/25 focus:border-ink/60 outline-none py-1 w-36 text-xl tracking-widest font-slip"
-              placeholder="2027"
+              placeholder="LOVE"
             />
             {MONOGRAMS.map((m) => (
               <button key={m} type="button" className="quiet-pill" onClick={() => setText(m)}>{m}</button>

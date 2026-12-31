@@ -57,7 +57,7 @@ export default function LetterStudio({
             checked={letter.postmark}
             onChange={(e) => setLetter({ ...letter, postmark: e.target.checked })}
           />
-          NYE postmark
+          hand-stamped seal
         </label>
       </div>
 
